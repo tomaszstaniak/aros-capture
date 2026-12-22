@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Make a tool or drawer icon from two PNGs.
+"""Make a tool, drawer or project icon from two PNGs.
 
     scripts/mkicon.py NORMAL.png SELECTED.png DEST.info [--stack BYTES]
     scripts/mkicon.py NORMAL.png SELECTED.png DEST.info --drawer X,Y,WIDTH,HEIGHT
+    scripts/mkicon.py NORMAL.png SELECTED.png DEST.info --project DEFAULT_TOOL
 
 An AROS PNG icon is a PNG with an icOn chunk (tag and value pairs, big-endian)
 after IHDR, followed by a second PNG for the selected state. No position is
@@ -13,9 +14,9 @@ import struct
 import sys
 import zlib
 
-TYPE, STACK, FRAMELESS = 0x8000100F, 0x80001009, 0x80001010
+TYPE, STACK, FRAMELESS, TOOL = 0x8000100F, 0x80001009, 0x80001010, 0x8000100A
 DRAWER = (0x80001003, 0x80001004, 0x80001005, 0x80001006)  # x, y, width, height
-WBDRAWER, WBTOOL = 2, 3
+WBDRAWER, WBTOOL, WBPROJECT = 2, 3, 4
 
 
 def load(path):
@@ -33,6 +34,7 @@ p.add_argument("selected")
 p.add_argument("dest")
 p.add_argument("--stack", type=int, default=65536)
 p.add_argument("--drawer", type=lambda s: [int(n) for n in s.split(",")])
+p.add_argument("--project")
 a = p.parse_args()
 normal, selected = load(a.normal), load(a.selected)
 if normal[16:24] != selected[16:24]:
@@ -41,9 +43,12 @@ if a.drawer:
     if len(a.drawer) != 4:
         sys.exit("--drawer needs X,Y,WIDTH,HEIGHT")
     tags = ((TYPE, WBDRAWER), (FRAMELESS, 1), *zip(DRAWER, a.drawer))
+elif a.project:
+    tags = ((TYPE, WBPROJECT), (FRAMELESS, 1), (TOOL, a.project))
 else:
     tags = ((TYPE, WBTOOL), (STACK, a.stack), (FRAMELESS, 1))
-body = b"".join(struct.pack(">II", t, v) for t, v in tags)
+body = b"".join(struct.pack(">I", t) + (v.encode("latin-1") + b"\0" if isinstance(v, str) else struct.pack(">I", v))
+                for t, v in tags)
 chunk = struct.pack(">I", len(body)) + b"icOn" + body + struct.pack(">I", zlib.crc32(b"icOn" + body))
 with open(a.dest, "wb") as f:
     for png in (normal, selected):

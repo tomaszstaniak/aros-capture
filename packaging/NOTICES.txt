@@ -8,11 +8,19 @@ AROSCapture, AddToDockbar, Widget (the Dockbar button), and their icons
   zk_imageview, zk_dragout), revision @ZUNEKIT@, by the same author,
   MIT licence.
 
-  AROSCapture.info and the drawer icon are original artwork.
-  AddToDockbar.info and ReadMe.info are drawn from the Tabler Icons
-  "layout-bottombar" and "file-text" (paths unchanged, with a light outline
-  added). The Dockbar button uses Tabler's screenshot.svg unmodified; the
-  Tabler licence is also in Widget/org.aros.capture/licenses.
+  The icons are original artwork, except the drawer icon, see below. The
+  Dockbar button uses Tabler's screenshot.svg unmodified; the Tabler licence
+  is also in Widget/org.aros.capture/licenses.
+
+Drawer icon (AROSCapture.info beside the AROSCapture drawer)
+  The drawer of Gorilla, the default icon set of AROS (def_Drawer.png,
+  unchanged), with a small mark added. The picture is distributed under
+  the terms of the GNU General Public License, like Gorilla; the text is
+  in licenses/Gorilla-drawer-GPL-2.0.txt. It is a separate file, and
+  this licence covers only the drawer icon, not the program.
+  Source: https://github.com/aros-development-team/AROS
+  (images/IconSets/Gorilla); both layers and the script that joins them
+  are in the source repository of this program.
 
 Icons/*.svg (toolbar icons)
   Tabler Icons, https://github.com/tabler/tabler-icons, revision

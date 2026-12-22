@@ -60,6 +60,7 @@ cp "$icons/AddToDockbar.info" "$app/AddToDockbar.info"
 grep -q "\"version\": \"$VERSION\"" "$app/Widget/org.aros.capture/applet.json" || { echo "the widget package was built with another VERSION" >&2; exit 1; }
 cp "$icons/drawer.info" "$stage/AROSCapture.info"
 cp "$repo/LICENSE" "$app/LICENSE"
+cp "$repo/assets/icon/gorilla/GPL-2.0.txt" "$app/licenses/Gorilla-drawer-GPL-2.0.txt"
 cp "$SVGICON_DIR/LICENSE" "$SVGICON_DIR/THIRD-PARTY.md" "$app/licenses/svgicon/"
 for l in $lic; do cp "$SVGICON_DIR/licenses/$l" "$app/licenses/svgicon/"; done
 fill() { # template output KEY=VALUE...
