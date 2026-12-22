@@ -5,11 +5,12 @@
 #   SVGICON_DIR     the aros-svg-icons checkout the library came from
 #                   (licences, THIRD-PARTY.md, the library's BUILDINFO)
 #   SVGICON_BUILD   the aros-svg-icons build directory of that library
-#   VERSION         e.g. 0.1.0-rc1
-# Output: dist/AROSCapture-<VERSION>-aros-<arch>-<abi>-<board>.zip and
+#   VERSION         e.g. 0.1.2
+#   REVISION        our build of that version: 1, 2, 3
+# Output: dist/AROSCapture-<VERSION>-r<REVISION>-aros-<arch>-<abi>-<board>.zip and
 # its line in dist/SHA256SUMS. An existing archive is never replaced.
 set -eu
-: "${CAPTURE_TARGET:?}" "${SVGICON_DIR:?}" "${SVGICON_BUILD:?}" "${VERSION:?}"
+: "${CAPTURE_TARGET:?}" "${SVGICON_DIR:?}" "${SVGICON_BUILD:?}" "${VERSION:?}" "${REVISION:?}"
 repo=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 case "$CAPTURE_TARGET" in
   x86_64-abiv11)
@@ -47,7 +48,7 @@ zk_rev=$(sed -n 's/^zunekit=//p' "$build/BUILDINFO")
 case "$src_rev$zk_rev" in *dirty*) echo "the build is from uncommitted sources ($src_rev, $zk_rev)" >&2; exit 1 ;; esac
 grep -q "^cflags=$" "$build/BUILDINFO" || { echo "the build has test flags" >&2; exit 1; }
 
-name="AROSCapture-$VERSION-$suffix"
+name="AROSCapture-$VERSION-r$REVISION-$suffix"
 dist="$repo/dist"
 [ -e "$dist/$name.zip" ] && { echo "$dist/$name.zip exists; never replaced" >&2; exit 1; }
 stage=$(mktemp -d)
