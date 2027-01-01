@@ -77,3 +77,6 @@ LICENCE
 
 MIT; see LICENSE. Bundled components retain their own licences;
 see NOTICES and the licences included in the package.
+
+by Tomasz Staniak (coffeecat):
+https://github.com/tomaszstaniak/aros-capture

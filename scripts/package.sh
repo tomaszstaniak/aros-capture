@@ -1,7 +1,7 @@
 #!/bin/sh
 # Packs a built drawer (scripts/build.sh with SVGICON_LIBRARY) and the
 # Workbench icons (scripts/make-icon.sh) into dist/.
-#   CAPTURE_TARGET  x86_64-abiv11 or aarch64-raspi-v1 (the user targets)
+#   CAPTURE_TARGET  x86_64-v1, x86_64-abiv11 or aarch64-raspi-v1
 #   SVGICON_DIR     the aros-svg-icons checkout the library came from
 #                   (licences, THIRD-PARTY.md, the library's BUILDINFO)
 #   SVGICON_BUILD   the aros-svg-icons build directory of that library
@@ -13,6 +13,15 @@ set -eu
 : "${CAPTURE_TARGET:?}" "${SVGICON_DIR:?}" "${SVGICON_BUILD:?}" "${VERSION:?}" "${REVISION:?}"
 repo=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 case "$CAPTURE_TARGET" in
+  x86_64-v1)
+    suffix=aros-x86_64-abiv1-pc
+    target_line="For AROS x86_64 ABIv1 (mainline AROS), a nightly build of 2026-11-24 or later. For x86_64 ABIv11 systems use the abiv11 package."
+    runtime="the GCC 10.5.0 runtime (libstdc++, libgcc; GPL-3.0 with the GCC Runtime Library Exception)"
+    lic="AROS-APL-1.1.txt GCC-RUNTIME-LIBRARY-EXCEPTION-3.1.txt GPL-3.0.txt LunaSVG-PlutoVG-MIT.txt"
+    limits="A capture is the picture of one screen: the front screen, or the one
+  named with PUBSCREEN. See-through (translucent) windows are not
+  included; the program says so when it happens."
+    ;;
   x86_64-abiv11)
     suffix=aros-x86_64-abiv11-pc
     target_line="For AROS x86_64 ABIv11 (AROS One and other ABIv11 systems)."
@@ -31,7 +40,7 @@ case "$CAPTURE_TARGET" in
   named with PUBSCREEN. See-through (translucent) windows are not
   included; the program says so when it happens."
     ;;
-  *) echo "CAPTURE_TARGET must be x86_64-abiv11 or aarch64-raspi-v1" >&2; exit 1 ;;
+  *) echo "CAPTURE_TARGET must be x86_64-v1, x86_64-abiv11 or aarch64-raspi-v1" >&2; exit 1 ;;
 esac
 build="$repo/build/$CAPTURE_TARGET"
 drawer="$build/AROSCapture-drawer"

@@ -17,7 +17,8 @@
   `include/dockbar/widgets.h` from https://github.com/tomaszstaniak/aros-dockbar
   (MIT), tag `v0.6.0`.
 - An AROS SDK and compiler for the target: GCC 10.5 with the ABIv11 2026.09
-  SDK for `x86_64-abiv11`; the AROS aarch64 Clang 20.1 toolchain with the
+  SDK for `x86_64-abiv11`; mainline GCC 10.5 with the SDK of nightly 20261124
+  for `x86_64-v1`; the AROS aarch64 Clang 20.1 toolchain with the
   Raspberry Pi SDK for `aarch64-raspi-v1`.
 
 ## Building
@@ -32,7 +33,7 @@ ZUNEKIT_DIR=/path/to/zunekit \
 sh scripts/build.sh
 ```
 
-Targets: `x86_64-v1` (mainline, builds but has no release package), `x86_64-abiv11` (ABIv11) and `aarch64-raspi-v1` (Raspberry Pi). The script refuses an x86_64 compiler and SDK of different ABIs. Pass the SDK with `AROS_SDK`: it is given to the compiler as `--sysroot`. The editor uses zunekit's `zk_toolbar`, `zk_imageview` and `zk_dragout`; `BUILDINFO` records the zunekit commit.
+Targets: `x86_64-v1` (mainline), `x86_64-abiv11` (ABIv11) and `aarch64-raspi-v1` (Raspberry Pi). The script refuses an x86_64 compiler and SDK of different ABIs. Pass the SDK with `AROS_SDK`: it is given to the compiler as `--sysroot`. The editor uses zunekit's `zk_toolbar`, `zk_imageview` and `zk_dragout`; `BUILDINFO` records the zunekit commit.
 
 The result is `build/<target>/AROSCapture-drawer/`: the program, `AddToDockbar`, `Widget/org.aros.capture/` (the Dockbar widget package for this target, with its provider `CaptureWidget`; `VERSION` sets its version) and `Icons/` with the Tabler SVG files it draws at run time. The icons need `svgicon.library`, found in `LIBS:` or in the drawer's own `libs/`; set `SVGICON_LIBRARY` to the target's library to copy it there. Without it the toolbar shows text labels.
 
@@ -53,7 +54,7 @@ cc -I src tests/test_widgetreq.c src/widgetreq.c -o /tmp/test_widgetreq && /tmp/
 
 ## Packages
 
-`scripts/make-icon.sh` builds the Workbench icons from the pictures in `assets/icon`. `assets/icon/icon.lua` draws them with Aseprite (`aseprite -b --script-param name=capture --script-param outdir=<drawer> --script assets/icon/icon.lua`; `capture` is `AROSCapture.png`, `add` is `AddToDockbar.png`, `text` is `ReadMe.png` and `capture-mark` is `drawer-mark.png`). The drawer icon is GPL, unlike the rest: `scripts/make-drawer-icon.py` puts the mark on `assets/icon/gorilla/def_Drawer.png`, the unchanged drawer of [Gorilla](https://github.com/aros-development-team/AROS/tree/master/images/IconSets/Gorilla), the default icon set of AROS (`gorilla/LEGAL`, `gorilla/GPL-2.0.txt`). `scripts/package.sh` then packs a drawer built with `SVGICON_LIBRARY` into `dist/AROSCapture-<version>-r<revision>-aros-<arch>-<abi>-<board>.zip` with ReadMe, NOTICES, the licences and BuildInfo, for `CAPTURE_TARGET=x86_64-abiv11` or `aarch64-raspi-v1`. It refuses uncommitted sources, test flags, an svgicon.library that does not match its BUILDINFO or comes from a modified tree, host paths, and an existing archive.
+`scripts/make-icon.sh` builds the Workbench icons from the pictures in `assets/icon`. `assets/icon/icon.lua` draws them with Aseprite (`aseprite -b --script-param name=capture --script-param outdir=<drawer> --script assets/icon/icon.lua`; `capture` is `AROSCapture.png`, `add` is `AddToDockbar.png`, `text` is `ReadMe.png` and `capture-mark` is `drawer-mark.png`). The drawer icon is GPL, unlike the rest: `scripts/make-drawer-icon.py` puts the mark on `assets/icon/gorilla/def_Drawer.png`, the unchanged drawer of [Gorilla](https://github.com/aros-development-team/AROS/tree/master/images/IconSets/Gorilla), the default icon set of AROS (`gorilla/LEGAL`, `gorilla/GPL-2.0.txt`). `scripts/package.sh` then packs a drawer built with `SVGICON_LIBRARY` into `dist/AROSCapture-<version>-r<revision>-aros-<arch>-<abi>-<board>.zip` with ReadMe, NOTICES, the licences and BuildInfo, for `CAPTURE_TARGET=x86_64-v1`, `x86_64-abiv11` or `aarch64-raspi-v1`. It refuses uncommitted sources, test flags, an svgicon.library that does not match its BUILDINFO or comes from a modified tree, host paths, and an existing archive.
 
 ## Capture diagnostics
 
